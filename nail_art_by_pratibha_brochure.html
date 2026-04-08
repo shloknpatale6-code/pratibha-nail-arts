@@ -1,0 +1,585 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Josefin+Sans:wght@300;400;600&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  .brochure {
+    font-family: 'Josefin Sans', sans-serif;
+    background: #1a0a0f;
+    color: #f5ece8;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  .hero {
+    position: relative;
+    background: linear-gradient(160deg, #2d0a1a 0%, #1a0a0f 40%, #0d0508 100%);
+    padding: 3rem 2rem 2.5rem;
+    text-align: center;
+    border-bottom: 1px solid #6b2a3a;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -60px; left: 50%;
+    transform: translateX(-50%);
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(180,60,90,0.18) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .nail-deco {
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 1.2rem;
+  }
+
+  .nail {
+    width: 18px;
+    height: 28px;
+    border-radius: 9px 9px 4px 4px;
+    display: inline-block;
+  }
+  .n1 { background: #c0436a; }
+  .n2 { background: #d4a0b0; }
+  .n3 { background: #e8c8d0; transform: scaleY(1.1); }
+  .n4 { background: #d4a0b0; }
+  .n5 { background: #c0436a; }
+
+  .brand {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 3rem;
+    font-weight: 300;
+    letter-spacing: 0.12em;
+    color: #f0d8de;
+    line-height: 1.1;
+  }
+
+  .brand em {
+    font-style: italic;
+    color: #e88fa6;
+    font-weight: 400;
+  }
+
+  .tagline {
+    font-size: 0.7rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #b07080;
+    margin-top: 0.5rem;
+    font-weight: 300;
+  }
+
+  .hero-divider {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #c0436a, transparent);
+    margin: 1.2rem auto;
+  }
+
+  .hero-intro {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.15rem;
+    font-style: italic;
+    color: #d4b0b8;
+    font-weight: 300;
+    letter-spacing: 0.03em;
+    max-width: 520px;
+    margin: 0 auto;
+    line-height: 1.6;
+  }
+
+  .badges {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    margin-top: 1.5rem;
+    flex-wrap: wrap;
+  }
+
+  .badge {
+    background: rgba(180,60,90,0.15);
+    border: 1px solid rgba(180,60,90,0.4);
+    border-radius: 40px;
+    padding: 0.35rem 1.1rem;
+    font-size: 0.65rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #e88fa6;
+    font-weight: 400;
+  }
+
+  .section {
+    padding: 2.2rem 1.5rem;
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .sec-label {
+    font-size: 0.6rem;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    color: #b07080;
+    font-weight: 300;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .sec-label::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background: linear-gradient(90deg, rgba(180,60,90,0.4), transparent);
+  }
+
+  .sec-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.9rem;
+    font-weight: 300;
+    color: #f0d8de;
+    letter-spacing: 0.05em;
+    margin-bottom: 1.4rem;
+    line-height: 1.2;
+  }
+
+  .curriculum-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  .curr-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(180,60,90,0.2);
+    border-radius: 10px;
+    padding: 0.9rem 1rem;
+    transition: border-color 0.2s;
+  }
+
+  .curr-card:hover { border-color: rgba(180,60,90,0.5); }
+
+  .curr-card.featured {
+    background: rgba(180,60,90,0.1);
+    border-color: rgba(180,60,90,0.4);
+    grid-column: span 2;
+  }
+
+  .curr-icon {
+    font-size: 16px;
+    margin-bottom: 0.3rem;
+    display: block;
+  }
+
+  .curr-title {
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #e88fa6;
+    margin-bottom: 0.2rem;
+  }
+
+  .curr-desc {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 0.88rem;
+    color: #a07080;
+    font-style: italic;
+    line-height: 1.4;
+  }
+
+  .art-section { background: rgba(180,60,90,0.05); border-top: 1px solid rgba(180,60,90,0.15); border-bottom: 1px solid rgba(180,60,90,0.15); }
+
+  .art-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.7rem;
+  }
+
+  .art-pill {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(180,60,90,0.25);
+    border-radius: 8px;
+    padding: 0.65rem 0.5rem;
+    text-align: center;
+  }
+
+  .art-pill .dot {
+    width: 20px; height: 20px;
+    border-radius: 50%;
+    margin: 0 auto 0.35rem;
+  }
+
+  .art-pill span {
+    font-size: 0.65rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #d4b0b8;
+    font-weight: 300;
+    display: block;
+    line-height: 1.3;
+  }
+
+  .info-cards {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.9rem;
+    margin-top: 0.5rem;
+  }
+
+  .info-card {
+    background: rgba(255,255,255,0.03);
+    border: 1px solid rgba(180,60,90,0.2);
+    border-radius: 12px;
+    padding: 1.2rem 0.9rem;
+    text-align: center;
+  }
+
+  .info-big {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 2.4rem;
+    font-weight: 300;
+    color: #e88fa6;
+    line-height: 1;
+    display: block;
+  }
+
+  .info-sub {
+    font-size: 0.6rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #906070;
+    margin-top: 0.25rem;
+    font-weight: 300;
+  }
+
+  .includes {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+  }
+
+  .include-item {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.7rem 1rem;
+    background: rgba(255,255,255,0.03);
+    border-left: 2px solid #c0436a;
+    border-radius: 0 8px 8px 0;
+  }
+
+  .include-item .check {
+    width: 18px; height: 18px;
+    border-radius: 50%;
+    background: rgba(180,60,90,0.25);
+    border: 1px solid #c0436a;
+    display: flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+    font-size: 10px;
+    color: #e88fa6;
+    font-weight: 600;
+  }
+
+  .include-item span {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1rem;
+    color: #d4b0b8;
+  }
+
+  .contact-block {
+    background: linear-gradient(135deg, rgba(180,60,90,0.18) 0%, rgba(90,20,40,0.3) 100%);
+    border: 1px solid rgba(180,60,90,0.35);
+    border-radius: 16px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+    margin-top: 0.5rem;
+  }
+
+  .contact-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.6rem;
+    font-weight: 300;
+    color: #f0d8de;
+    letter-spacing: 0.12em;
+    margin-bottom: 0.2rem;
+  }
+
+  .contact-rows {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    margin-top: 1rem;
+  }
+
+  .contact-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-size: 0.82rem;
+    color: #c09098;
+    letter-spacing: 0.04em;
+  }
+
+  .contact-row strong {
+    color: #e88fa6;
+    font-weight: 600;
+    font-size: 0.75rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+  }
+
+  .fee-callout {
+    display: inline-block;
+    margin-top: 1.2rem;
+    background: rgba(180,60,90,0.2);
+    border: 1px solid rgba(180,60,90,0.5);
+    border-radius: 40px;
+    padding: 0.5rem 2rem;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 1.5rem;
+    color: #f0d8de;
+    font-weight: 300;
+    letter-spacing: 0.05em;
+  }
+
+  .fee-callout small {
+    font-size: 0.75rem;
+    color: #b07080;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    font-family: 'Josefin Sans', sans-serif;
+    font-weight: 300;
+    display: block;
+    margin-top: 0.1rem;
+  }
+
+  .footer {
+    text-align: center;
+    padding: 1.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #603040;
+    border-top: 1px solid rgba(180,60,90,0.12);
+  }
+
+  @media (max-width: 480px) {
+    .brand { font-size: 2.2rem; }
+    .curriculum-grid { grid-template-columns: 1fr; }
+    .curr-card.featured { grid-column: span 1; }
+    .info-cards { grid-template-columns: repeat(3, 1fr); }
+    .art-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+</style>
+
+<div class="brochure">
+
+  <div class="hero">
+    <div class="nail-deco">
+      <span class="nail n1"></span>
+      <span class="nail n2"></span>
+      <span class="nail n3"></span>
+      <span class="nail n4"></span>
+      <span class="nail n5"></span>
+    </div>
+    <div class="brand">Nail Art <em>by Pratibha</em></div>
+    <div class="tagline">Professional Nail Art Academy · Dighi, Pune</div>
+    <div class="hero-divider"></div>
+    <div class="hero-intro">From basics to breathtaking — a complete professional journey in nail artistry, crafted for every aspiring nail artist.</div>
+    <div class="badges">
+      <span class="badge">20 Days Intensive</span>
+      <span class="badge">Beginner to Advanced</span>
+      <span class="badge">Hands-On Training</span>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Foundation to Professional</div>
+    <div class="sec-title">Complete Course Curriculum</div>
+
+    <div class="curriculum-grid">
+      <div class="curr-card featured">
+        <span class="curr-icon">✦</span>
+        <div class="curr-title">Foundation Modules</div>
+        <div class="curr-desc">Nail anatomy · Product knowledge · Nail shape knowledge · Nail preparation & hygiene essentials</div>
+      </div>
+
+      <div class="curr-card">
+        <span class="curr-icon">◈</span>
+        <div class="curr-title">Gel Polish Application</div>
+        <div class="curr-desc">Professional gel polish technique from prep to cure</div>
+      </div>
+
+      <div class="curr-card">
+        <span class="curr-icon">◈</span>
+        <div class="curr-title">Press-On Nail Making</div>
+        <div class="curr-desc">Designing & crafting custom press-ons from scratch</div>
+      </div>
+
+      <div class="curr-card">
+        <span class="curr-icon">◈</span>
+        <div class="curr-title">Extension Applications</div>
+        <div class="curr-desc">Hard gel · Soft gel · Acrylic (xx) · Leg extension techniques</div>
+      </div>
+
+      <div class="curr-card">
+        <span class="curr-icon">◈</span>
+        <div class="curr-title">Overlays & Removal</div>
+        <div class="curr-desc">Gel overlay, extension removal & gel polish removal</div>
+      </div>
+
+      <div class="curr-card">
+        <span class="curr-icon">◈</span>
+        <div class="curr-title">French & Ombré Nails</div>
+        <div class="curr-desc">Classic French finish and flawless gradient ombré blending</div>
+      </div>
+
+      <div class="curr-card">
+        <span class="curr-icon">◈</span>
+        <div class="curr-title">Trending Designs</div>
+        <div class="curr-desc">Swirl · Marble · Animal print · Inbuilt nail art techniques</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section art-section">
+    <div class="sec-label">Specialty Nail Arts</div>
+    <div class="sec-title">20+ Art Techniques</div>
+
+    <div class="art-grid">
+      <div class="art-pill">
+        <div class="dot" style="background: linear-gradient(135deg,#d4d4d4,#f5f5f5);"></div>
+        <span>Chrome Nails</span>
+      </div>
+      <div class="art-pill">
+        <div class="dot" style="background: linear-gradient(135deg,#ffe066,#ffc0cb);"></div>
+        <span>Glitter Nails</span>
+      </div>
+      <div class="art-pill">
+        <div class="dot" style="background: linear-gradient(135deg,#e8d5c4,#cba882);"></div>
+        <span>Sugar Powder</span>
+      </div>
+      <div class="art-pill">
+        <div class="dot" style="background: linear-gradient(135deg,#1a1a1a,#4a4a4a);"></div>
+        <span>Spider Gel</span>
+      </div>
+      <div class="art-pill">
+        <div class="dot" style="background: linear-gradient(135deg,#c0436a,#e88fa6);"></div>
+        <span>Rhinestone</span>
+      </div>
+      <div class="art-pill">
+        <div class="dot" style="background: linear-gradient(135deg,#7b2d8b,#c06de0);"></div>
+        <span>Cat Eye</span>
+      </div>
+      <div class="art-pill">
+        <div class="dot" style="background: linear-gradient(135deg,#b8860b,#ffd700);"></div>
+        <span>Foil Paper</span>
+      </div>
+      <div class="art-pill">
+        <div class="dot" style="background: linear-gradient(135deg,#f5e6d3,#e0c4a0);"></div>
+        <span>Powder Pigment</span>
+      </div>
+      <div class="art-pill">
+        <div class="dot" style="background: radial-gradient(circle at 40% 40%, #fff 0%, #888 60%, #222 100%);"></div>
+        <span>Marble Nails</span>
+      </div>
+      <div class="art-pill">
+        <div class="dot" style="background: linear-gradient(135deg,#2d2d2d,#666);"></div>
+        <span>Mat Effect</span>
+      </div>
+      <div class="art-pill">
+        <div class="dot" style="background: linear-gradient(135deg,#8B4513,#000);"></div>
+        <span>Animal Print</span>
+      </div>
+      <div class="art-pill">
+        <div class="dot" style="background: linear-gradient(135deg,#e0e8ff,#c0d0ff);"></div>
+        <span>Sticker Nails</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="sec-label">Course Details</div>
+    <div class="sec-title">What You Need to Know</div>
+
+    <div class="info-cards">
+      <div class="info-card">
+        <span class="info-big">20</span>
+        <div class="info-sub">Days Duration</div>
+      </div>
+      <div class="info-card">
+        <span class="info-big">₹10K</span>
+        <div class="info-sub">Course Fee</div>
+      </div>
+      <div class="info-card">
+        <span class="info-big">30+</span>
+        <div class="info-sub">Techniques</div>
+      </div>
+    </div>
+
+    <div style="margin-top: 1.8rem;">
+      <div class="sec-label">Everything Included</div>
+      <div class="includes">
+        <div class="include-item">
+          <span class="check">✓</span>
+          <span>Practice material provided throughout the course</span>
+        </div>
+        <div class="include-item">
+          <span class="check">✓</span>
+          <span>Nail art theory notes provided</span>
+        </div>
+        <div class="include-item">
+          <span class="check">✓</span>
+          <span>Basic to advanced — complete skill progression</span>
+        </div>
+        <div class="include-item">
+          <span class="check">✓</span>
+          <span>Trending nail art designs & application training</span>
+        </div>
+        <div class="include-item">
+          <span class="check">✓</span>
+          <span>Hands-on practice with real extension & gel work</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" style="padding-top: 0;">
+    <div class="sec-label">Enroll Today</div>
+    <div class="sec-title">Contact & Location</div>
+
+    <div class="contact-block">
+      <div class="contact-name">Nail Art by Pratibha</div>
+      <div class="tagline" style="margin-top:0.3rem;">Your journey to becoming a nail artist starts here</div>
+
+      <div class="contact-rows">
+        <div class="contact-row">
+          <strong>Address</strong>
+          <span>Dattshree Residency 2/201, Vijay Nagar Colony No. 8, Dighi</span>
+        </div>
+        <div class="contact-row">
+          <strong>Phone</strong>
+          <span>+91 93597 84023</span>
+        </div>
+      </div>
+
+      <div class="fee-callout">
+        ₹10,000
+        <small>Complete 20-Day Course Fee</small>
+      </div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Nail Art by Pratibha · Dighi, Pune · +91 93597 84023
+  </div>
+
+</div>
